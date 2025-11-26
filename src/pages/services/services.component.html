@@ -1,0 +1,33 @@
+<div class="container mx-auto px-4 py-8">
+  <h1 class="text-4xl font-bold text-gray-800 text-center mb-10 drop-shadow-sm">Our Media Services</h1>
+
+  <p class="text-xl text-gray-700 text-center mb-12 max-w-3xl mx-auto glass-panel p-6 rounded-2xl">
+    <span class="text-red-600 font-semibold">Biki</span> <span class="text-gray-700">Production</span> offers a comprehensive suite of media services, leveraging our expertise in Horn African content
+    creation to help individuals, organizations, and brands tell their stories effectively.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+    @for (service of services; track service.title) {
+      <div class="glass-card p-6 text-center rounded-2xl hover:bg-white/80">
+        <div class="flex justify-center items-center mb-4 transform scale-110" [innerHTML]="service.icon"></div>
+        <h3 class="text-xl font-bold text-gray-800 mb-3">{{ service.title }}</h3>
+        <p class="text-gray-600 leading-relaxed" [innerHTML]="service.description"></p>
+      </div>
+    }
+  </div>
+
+  <!-- Call to Action -->
+  <section class="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-3xl p-8 md:p-12 text-center shadow-xl relative overflow-hidden">
+    <div class="absolute inset-0 bg-white/10 backdrop-blur-sm"></div>
+    <div class="relative z-10">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Collaborate?</h2>
+      <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto text-blue-50">
+        Whether you need captivating video content, strategic social media guidance, or in-depth analysis,
+        <span class="text-red-400 font-bold">Biki</span> <span class="text-white">Production</span> is your partner in bringing Horn African stories to life.
+      </p>
+      <a routerLink="/contact" class="bg-white text-blue-600 px-8 py-3 rounded-full text-lg font-semibold hover:bg-gray-100 hover:shadow-lg transition-all duration-300 shadow-md">
+        Get in Touch
+      </a>
+    </div>
+  </section>
+</div>

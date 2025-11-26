@@ -1,0 +1,71 @@
+<div class="container mx-auto px-4 py-8">
+  <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 text-center mb-12 drop-shadow-sm">About <span class="text-red-600">Biki</span> <span class="text-gray-800">Production</span></h1>
+
+  <!-- Mission & Vision Section -->
+  <section class="glass-panel rounded-3xl p-8 md:p-12 mb-12">
+    <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Our Mission & Vision</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div class="md:pr-4">
+        <div class="mb-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-3 border-l-4 border-blue-500 pl-4">Our Mission</h3>
+            <p class="text-gray-700 leading-relaxed">
+            To be the leading independent media platform dedicated to showcasing authentic and in-depth stories
+            about the politics, rich cultures, and profound histories of Horn African countries.
+            We aim to inform, inspire, and foster a deeper understanding of the region with a global audience.
+            </p>
+        </div>
+        <div>
+            <h3 class="text-xl font-bold text-gray-800 mb-3 border-l-4 border-green-500 pl-4">Our Vision</h3>
+            <p class="text-gray-700 leading-relaxed">
+            To build a trusted global community that engages with Horn African narratives,
+            celebrates its diversity, and contributes to a more connected and knowledgeable world.
+            We envision a future where Horn African voices are amplified and its stories are cherished globally.
+            </p>
+        </div>
+      </div>
+      <div class="flex justify-center">
+        <img ngSrc="https://picsum.photos/600/400?random=mission" alt="Mission and Vision" width="600" height="400" class="rounded-2xl shadow-lg rotate-2 hover:rotate-0 transition-transform duration-500 max-w-full h-auto border-4 border-white">
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand History & Values Section -->
+  <section class="glass-panel rounded-3xl p-8 md:p-12 mb-12">
+    <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Our Journey & Values</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div class="flex justify-center order-2 md:order-1">
+        <img ngSrc="https://picsum.photos/600/400?random=history" alt="Brand History" width="600" height="400" class="rounded-2xl shadow-lg -rotate-2 hover:rotate-0 transition-transform duration-500 max-w-full h-auto border-4 border-white">
+      </div>
+      <div class="md:pl-4 order-1 md:order-2">
+        <h3 class="text-xl font-bold text-gray-800 mb-3">A Short History</h3>
+        <p class="text-gray-700 leading-relaxed mb-6">
+          <span class="text-red-600 font-semibold">Biki</span> <span class="text-gray-700">Production</span> was founded in 2020 by a team of passionate journalists and storytellers
+          who saw a need for a dedicated platform for Horn African content.
+          Starting with a small YouTube channel, we quickly grew into a multi-platform media hub,
+          driven by the belief that every story deserves to be heard.
+        </p>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white/40 p-4 rounded-xl border border-white/50">
+                <h4 class="font-bold text-gray-800 mb-2">Credibility</h4>
+                <p class="text-sm text-gray-600">Upholding the highest standards of journalistic integrity.</p>
+            </div>
+             <div class="bg-white/40 p-4 rounded-xl border border-white/50">
+                <h4 class="font-bold text-gray-800 mb-2">Storytelling</h4>
+                <p class="text-sm text-gray-600">We craft narratives that resonate, educate, and connect.</p>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="mb-12">
+    <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center">Meet Our Team</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (member of teamMembers(); track member.id) {
+        <app-team-member [member]="member"></app-team-member>
+      }
+    </div>
+  </section>
+</div>

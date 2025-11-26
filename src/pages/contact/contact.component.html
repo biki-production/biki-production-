@@ -1,0 +1,110 @@
+
+<div class="container mx-auto px-4 py-8">
+  <div class="text-center mb-12">
+    <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 drop-shadow-sm">Get in Touch with <span class="text-red-600">Biki</span></h1>
+    <p class="text-gray-700 text-lg font-medium glass-panel inline-block px-6 py-2 rounded-full">We'd love to hear from you. Send us a message!</p>
+  </div>
+
+  <!-- Main Layout: Grid with items-stretch to equal height -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto items-stretch">
+    
+    <!-- Contact Form Section -->
+    <section class="glass-panel rounded-3xl p-8 md:p-10 shadow-xl h-full flex flex-col">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">Send Us a Message</h2>
+      <form (submit)="submitForm()" class="space-y-6 flex-grow">
+        <div>
+          <label for="name" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Your Name</label>
+          <input
+            type="text"
+            id="name"
+            [(ngModel)]="name"
+            name="name"
+            class="glass-input w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/50 transition-all text-gray-800"
+            placeholder="John Doe"
+            required
+          >
+        </div>
+        <div>
+          <label for="email" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Your Email</label>
+          <input
+            type="email"
+            id="email"
+            [(ngModel)]="email"
+            name="email"
+            class="glass-input w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/50 transition-all text-gray-800"
+            placeholder="john.doe@example.com"
+            required
+          >
+        </div>
+        <div>
+          <label for="subject" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Subject</label>
+          <input
+            type="text"
+            id="subject"
+            [(ngModel)]="subject"
+            name="subject"
+            class="glass-input w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/50 transition-all text-gray-800"
+            placeholder="Inquiry about collaboration"
+            required
+          >
+        </div>
+        <div>
+          <label for="message" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Your Message</label>
+          <textarea
+            id="message"
+            [(ngModel)]="message"
+            name="message"
+            rows="5"
+            class="glass-input w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/50 transition-all text-gray-800 resize-none"
+            placeholder="Tell us more about your needs..."
+            required
+          ></textarea>
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-red-600 to-red-700 text-white px-6 py-4 rounded-xl text-lg font-bold hover:shadow-lg hover:opacity-90 transition-all duration-300 transform hover:-translate-y-0.5 shadow-md mt-4">
+          Send Message
+        </button>
+      </form>
+    </section>
+
+    <!-- Contact Info & Map Section -->
+    <section class="flex flex-col h-full gap-6">
+      <!-- Info Card -->
+      <div class="glass-panel rounded-3xl p-8 shadow-lg shrink-0">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">Contact Information</h2>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-2 text-gray-700">
+            <p class="flex items-center">
+              <svg class="h-5 w-5 mr-3 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              <span class="font-semibold">biki.production83@gmail.com</span>
+            </p>
+          </div>
+          <div class="flex space-x-3">
+             <a href="http://www.youtube.com/@bikiproduction83" target="_blank" rel="noopener noreferrer" class="bg-white/60 p-2 rounded-full text-gray-600 hover:text-white hover:bg-red-600 transition-all shadow-sm">
+              <svg class="h-5 w-5 fill-current" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.207-48.284-48.427C458.781 64 288 64 288 64S117.22 64 74.629 75.656c-23.497 6.22-42.003 24.778-48.284 48.427C0 160.117 0 256 0 256s0 95.883 26.345 131.917c6.281 23.65 24.787 42.207 48.284 48.427C117.22 448 288 448 288 448s170.78 403 213.371-11.656c23.497-6.22 42.003-24.778 48.284-48.427C576 351.883 576 256 576 256s0-95.883-26.345-131.917zm-403.779 171.18c-7.915-4.483-14.734-11.233-19.162-19.162l0-1.854c-4.432-7.933-4.426-17.72-.007-25.642 4.419-7.915 11.233-14.734 19.162-19.162l1.854 0c7.933-4.432 17.72-4.426 25.642 .007 7.915 4.419 14.734 11.233 19.162 19.162l0 1.854c4.432 7.933 4.426 17.72 .007 25.642-4.419 7.915-11.233 14.734-19.162 19.162l-1.854 0c-7.933 4.432-17.72 4.426-25.642-.007zM358.528 295.202c-7.915-4.483-14.734-11.233-19.162-19.162l0-1.854c-4.432-7.933-4.426-17.72-.007-25.642 4.419-7.915 11.233-14.734 19.162-19.162l1.854 0c7.933-4.432 17.72-4.426 25.642 .007 7.915 4.419 14.734 11.233 19.162 19.162l0 1.854c4.432 7.933 4.426 17.72 .007 25.642-4.419 7.915-11.233 14.734-19.162 19.162l-1.854 0c-7.933 4.432-17.72 4.426-25.642-.007zM288 384c-53.019 0-112.551-32.969-144.316-64h288.632C400.551 351.031 341.019 384 288 384z"/></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="bg-white/60 p-2 rounded-full text-gray-600 hover:text-white hover:bg-blue-600 transition-all shadow-sm">
+              <svg class="h-5 w-5 fill-current" viewBox="0 0 512 512"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.42 19.12-40.42 38.73V256h68.78l-11 71.69h-57.78V501.62C413.31 482.38 504 379.78 504 256z"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="bg-white/60 p-2 rounded-full text-gray-600 hover:text-white hover:bg-black transition-all shadow-sm">
+              <svg class="h-5 w-5" viewBox="0 0 512 512" fill="currentColor"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.4L151.5 88h-42L364.4 421.8z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Section: Flex grow to fill remaining height -->
+      <div class="glass-panel rounded-3xl p-2 shadow-lg flex-grow flex flex-col min-h-[300px] lg:min-h-0">
+        <div class="relative w-full h-full rounded-2xl overflow-hidden flex-grow">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.816656728551!2d36.79155707504381!3d-1.2828556987087754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1172d84d0b6b%3A0x6a1b6c7a7b8e1a7!2sNairobi%2C%20Kenya!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+            class="absolute inset-0 w-full h-full grayscale hover:grayscale-0 transition-all duration-500"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

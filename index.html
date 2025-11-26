@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biki Production - Horn African Stories</title>
+  <meta name="description" content="Biki Production: Your source for politics, culture, and history in Horn African countries. Watch videos and read articles.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  
+  <!-- PWA Manifest & Mobile Meta -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#dc2626">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.bikiproduction.com/">
+  <meta property="og:title" content="Biki Production - Horn African Stories">
+  <meta property="og:description" content="Biki Production: Your source for politics, culture, and history in Horn African countries. Watch videos and read articles.">
+  <meta property="og:image" content="https://picsum.photos/1200/630?random=1"> <!-- Placeholder image -->
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://www.bikiproduction.com/">
+  <meta property="twitter:title" content="Biki Production - Horn African Stories">
+  <meta property="twitter:description" content="Biki Production: Your source for politics, culture, and history in Horn African countries. Watch videos and read articles.">
+  <meta property="twitter:image" content="https://picsum.photos/1200/630?random=1"> <!-- Placeholder image -->
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom CSS variables for theme customization */
+    :root {
+      --primary-color: #3b82f6;
+      --secondary-color: #10b981;
+      --accent-color: #f59e0b;
+      --text-color: #1f2937;
+      --heading-font: 'Montserrat', sans-serif;
+      --body-font: 'Open Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--body-font);
+      color: var(--text-color);
+      /* Fixed background for glassmorphism effect - High quality Dunes/Landscape */
+      background: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=2071&auto=format&fit=crop') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+    }
+    
+    /* Overlay to ensure text readability over the background image */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2); /* Much lighter overlay to let image show */
+      backdrop-filter: blur(1px);
+      z-index: -1;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--heading-font);
+      color: var(--text-color);
+    }
+
+    /* Tailwind Custom Classes Overrides */
+    .bg-primary { background-color: var(--primary-color); }
+    .text-primary { color: var(--primary-color); }
+    .border-primary { border-color: var(--primary-color); }
+
+    .bg-secondary { background-color: var(--secondary-color); }
+    .text-secondary { color: var(--secondary-color); }
+    .border-secondary { border-color: var(--secondary-color); }
+
+    .bg-accent { background-color: var(--accent-color); }
+    .text-accent { color: var(--accent-color); }
+    .border-accent { border-color: var(--accent-color); }
+
+    /* Glassmorphism Utility Class */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.55); /* More transparent */
+      backdrop-filter: blur(24px); /* Heavier blur for premium feel */
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+    
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.75);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px 0 rgba(31, 38, 135, 0.15);
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+    
+    /* For inputs inside glass panels */
+    .glass-input {
+        background: rgba(255, 255, 255, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(8px);
+    }
+    .glass-input:focus {
+        background: rgba(255, 255, 255, 0.85);
+        border-color: #ef4444; /* Red-500 */
+        box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(220, 38, 38, 0.6); /* Red tone */
+      border-radius: 5px;
+      backdrop-filter: blur(4px);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(220, 38, 38, 0.9);
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "rxjs": "https://aistudiocdn.com/rxjs@^7.8.2?conditions=es2015",
+    "rxjs/operators": "https://aistudiocdn.com/rxjs@^7.8.2/operators?conditions=es2015",
+    "rxjs/ajax": "https://aistudiocdn.com/rxjs@^7.8.2/ajax?conditions=es2015",
+    "rxjs/webSocket": "https://aistudiocdn.com/rxjs@^7.8.2/webSocket?conditions=es2015",
+    "rxjs/testing": "https://aistudiocdn.com/rxjs@^7.8.2/testing?conditions=es2015",
+    "rxjs/fetch": "https://aistudiocdn.com/rxjs@^7.8.2/fetch?conditions=es2015",
+    "@angular/platform-browser": "https://next.esm.sh/@angular/platform-browser@^20.3.12?external=rxjs",
+    "@angular/compiler": "https://next.esm.sh/@angular/compiler@^20.3.12?external=rxjs",
+    "@angular/router": "https://next.esm.sh/@angular/router@^20.3.12?external=rxjs",
+    "@angular/core": "https://next.esm.sh/@angular/core@^20.3.12?external=rxjs",
+    "@angular/common": "https://next.esm.sh/@angular/common@^20.3.12?external=rxjs",
+    "@angular/forms": "https://next.esm.sh/@angular/forms@^20.3.12?external=rxjs"
+  }
+}
+</script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

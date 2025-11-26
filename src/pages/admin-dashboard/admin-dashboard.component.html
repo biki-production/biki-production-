@@ -1,0 +1,272 @@
+<div class="container mx-auto px-4 py-8">
+  <h1 class="text-4xl font-bold text-gray-800 text-center mb-10 drop-shadow-sm">Admin Dashboard</h1>
+
+  @if (!isLoggedIn()) {
+    <!-- Admin Login Form -->
+    <div class="max-w-md mx-auto glass-panel rounded-3xl p-8 md:p-12 shadow-xl">
+      <div class="flex justify-center mb-6">
+        <img src="assets/logo.png" alt="Biki Logo" class="h-20 w-auto object-contain" onError="this.style.display='none'">
+      </div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">Admin Access</h2>
+      <form (submit)="login()" class="space-y-6">
+        <div>
+          <label for="username" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Username</label>
+          <input
+            type="text"
+            id="username"
+            [(ngModel)]="adminUsername"
+            name="username"
+            class="glass-input w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/50"
+            required
+          >
+        </div>
+        <div>
+          <label for="password" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Password</label>
+          <input
+            type="password"
+            id="password"
+            [(ngModel)]="adminPassword"
+            name="password"
+            class="glass-input w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/50"
+            required
+          >
+        </div>
+        @if (loginError()) {
+          <p class="text-red-600 text-sm bg-red-50 p-2 rounded border border-red-200">{{ loginError() }}</p>
+        }
+        <button type="submit" class="w-full bg-gradient-to-r from-red-600 to-red-700 text-white px-6 py-3 rounded-xl text-lg font-bold hover:shadow-lg hover:opacity-90 transition-all shadow-md">
+          Login
+        </button>
+      </form>
+      <p class="text-center text-xs text-gray-500 mt-6">Demo Credentials: Username: <code>admin</code> | Password: <code>password</code></p>
+    </div>
+  } @else {
+    <!-- Dashboard Content -->
+    <div class="flex justify-end mb-8">
+      <button (click)="logout()" class="bg-red-500/90 backdrop-blur-sm text-white px-6 py-2 rounded-full hover:bg-red-600 transition-colors shadow-md font-semibold">Logout</button>
+    </div>
+
+    <!-- Overview Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform shadow-md">
+        <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Total Posts</h3>
+        <p class="text-5xl font-extrabold text-blue-600">{{ totalPosts() }}</p>
+      </div>
+      <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform shadow-md">
+        <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Published</h3>
+        <p class="text-5xl font-extrabold text-green-600">{{ publishedPosts() }}</p>
+      </div>
+      <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform shadow-md">
+        <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Drafts</h3>
+        <p class="text-5xl font-extrabold text-amber-500">{{ draftPosts() }}</p>
+      </div>
+      <div class="glass-panel p-6 rounded-2xl text-center hover:-translate-y-1 transition-transform shadow-md">
+        <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Videos</h3>
+        <p class="text-5xl font-extrabold text-purple-600">{{ totalVideos() }}</p>
+      </div>
+    </section>
+
+    <!-- Post Management Section -->
+    <section class="mb-12 glass-panel rounded-3xl p-6 md:p-8 shadow-xl">
+      <h2 class="text-2xl font-bold text-gray-800 mb-8 border-b border-gray-200 pb-4">Post Management</h2>
+      <form (submit)="editingPostId() ? updatePost() : createPost()" class="space-y-4 mb-10">
+        <h3 class="text-lg font-semibold text-gray-700 mb-4">{{ editingPostId() ? 'Edit Post' : 'Create New Post' }}</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="post-title" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Title</label>
+              <input type="text" id="post-title" [(ngModel)]="newPost.title" name="postTitle" required
+                     class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+            </div>
+             <div>
+              <label for="post-language" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Language</label>
+              <select id="post-language" [(ngModel)]="newPost.language" name="postLanguage"
+                      class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+                @for (lang of languageOptions; track lang) {
+                  <option [value]="lang">{{ lang }}</option>
+                }
+              </select>
+            </div>
+            <div>
+              <label for="post-category" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Category</label>
+              <select id="post-category" [(ngModel)]="newPost.category" name="postCategory"
+                      class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+                @for (cat of postCategories; track cat) {
+                  <option [value]="cat">{{ cat }}</option>
+                }
+              </select>
+            </div>
+            <div>
+              <label for="post-tags" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Tags (comma-separated)</label>
+              <input type="text" id="post-tags" [ngModel]="tagsToString(newPost.tags)"
+                     (ngModelChange)="newPost.tags = parseTags($event)" name="postTags"
+                     class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+            </div>
+            <div class="md:col-span-2">
+              <label for="post-imageUrl" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Image URL</label>
+              <input type="text" id="post-imageUrl" [(ngModel)]="newPost.imageUrl" name="postImageUrl"
+                     class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+            </div>
+            <div class="md:col-span-2">
+              <label for="post-excerpt" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Excerpt</label>
+              <textarea id="post-excerpt" [(ngModel)]="newPost.excerpt" name="postExcerpt" rows="2"
+                        class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400"></textarea>
+            </div>
+            <div class="md:col-span-2">
+              <label for="post-content" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Content (HTML)</label>
+              <textarea id="post-content" [(ngModel)]="newPost.content" name="postContent" rows="5"
+                        class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400"></textarea>
+            </div>
+        </div>
+        
+        <div class="flex items-center mt-4">
+          <input type="checkbox" id="post-status" [(ngModel)]="newPost.status" [trueValue]="'published'" [falseValue]="'draft'" name="postStatus"
+                 class="w-5 h-5 text-red-600 rounded border-gray-300 focus:ring-red-500">
+          <label for="post-status" class="ml-2 text-gray-700 text-sm font-semibold">Published</label>
+        </div>
+        
+        <div class="flex gap-4 pt-4">
+          <button type="submit" class="bg-red-600 text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition-colors font-semibold shadow-md">
+            {{ editingPostId() ? 'Update Post' : 'Add Post' }}
+          </button>
+          @if (editingPostId()) {
+            <button type="button" (click)="resetNewPostForm()" class="bg-gray-500 text-white px-6 py-2 rounded-full hover:bg-gray-600 transition-colors font-semibold shadow-md">Cancel Edit</button>
+          }
+        </div>
+      </form>
+
+      <h3 class="text-lg font-semibold text-gray-800 mb-4">Existing Posts</h3>
+      <div class="overflow-x-auto rounded-xl shadow-sm">
+        <table class="min-w-full bg-white/50 backdrop-blur-sm border border-gray-200">
+          <thead>
+            <tr class="bg-white/60 text-left text-gray-600 uppercase text-xs font-bold">
+              <th class="py-3 px-6">Title</th>
+              <th class="py-3 px-6">Language</th>
+              <th class="py-3 px-6">Category</th>
+              <th class="py-3 px-6">Status</th>
+              <th class="py-3 px-6">Date</th>
+              <th class="py-3 px-6">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-700 text-sm font-medium">
+            @for (post of posts(); track post.id) {
+              <tr class="border-b border-gray-200 hover:bg-white/80 transition-colors">
+                <td class="py-3 px-6 whitespace-nowrap">{{ post.title }}</td>
+                <td class="py-3 px-6">{{ post.language }}</td>
+                <td class="py-3 px-6">{{ post.category }}</td>
+                <td class="py-3 px-6">
+                  <span [class.bg-green-100]="post.status === 'published'" [class.text-green-800]="post.status === 'published'"
+                        [class.bg-yellow-100]="post.status === 'draft'" [class.text-yellow-800]="post.status === 'draft'"
+                        class="py-1 px-3 rounded-full text-xs font-bold uppercase">
+                    {{ post.status }}
+                  </span>
+                </td>
+                <td class="py-3 px-6">{{ post.date }}</td>
+                <td class="py-3 px-6 flex space-x-2">
+                  <button (click)="editPost(post)" class="text-blue-500 hover:text-blue-700 font-bold">Edit</button>
+                  <button (click)="deletePost(post.id)" class="text-red-500 hover:text-red-700 font-bold ml-2">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Media/Video Management Section -->
+    <section class="mb-12 glass-panel rounded-3xl p-6 md:p-8 shadow-xl">
+      <h2 class="text-2xl font-bold text-gray-800 mb-8 border-b border-gray-200 pb-4">Video Management</h2>
+      <form (submit)="editingVideoId() ? updateVideo() : createVideo()" class="space-y-4 mb-8">
+        <h3 class="text-lg font-semibold text-gray-700 mb-4">{{ editingVideoId() ? 'Edit Video' : 'Add New Video' }}</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="video-title" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Title</label>
+              <input type="text" id="video-title" [(ngModel)]="newVideo.title" name="videoTitle" required
+                     class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+            </div>
+            <div>
+              <label for="video-language" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Language</label>
+              <select id="video-language" [(ngModel)]="newVideo.language" name="videoLanguage"
+                      class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+                @for (lang of languageOptions; track lang) {
+                  <option [value]="lang">{{ lang }}</option>
+                }
+              </select>
+            </div>
+            <div>
+              <label for="video-platform" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Platform</label>
+              <select id="video-platform" [(ngModel)]="newVideo.platform" name="videoPlatform"
+                      class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+                @for (platform of videoPlatforms; track platform) {
+                  <option [value]="platform">{{ platform }}</option>
+                }
+              </select>
+            </div>
+            <div>
+              <label for="video-category" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Category</label>
+              <select id="video-category" [(ngModel)]="newVideo.category" name="videoCategory"
+                      class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+                @for (cat of postCategories; track cat) {
+                  <option [value]="cat">{{ cat }}</option>
+                }
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label for="video-url" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Video URL (Embed Link)</label>
+              <input type="text" id="video-url" [(ngModel)]="newVideo.url" name="videoUrl" required
+                     class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+            </div>
+            <div class="md:col-span-2">
+              <label for="video-thumbnailUrl" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Thumbnail URL</label>
+              <input type="text" id="video-thumbnailUrl" [(ngModel)]="newVideo.thumbnailUrl" name="videoThumbnailUrl"
+                     class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+            </div>
+            <div class="md:col-span-2">
+              <label for="video-description" class="block text-gray-700 text-xs font-bold uppercase tracking-wider mb-2">Description</label>
+              <textarea id="video-description" [(ngModel)]="newVideo.description" name="videoDescription" rows="2"
+                        class="glass-input w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400"></textarea>
+            </div>
+        </div>
+        
+        <div class="flex gap-4 pt-4">
+          <button type="submit" class="bg-red-600 text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition-colors font-semibold shadow-md">
+            {{ editingVideoId() ? 'Update Video' : 'Add Video' }}
+          </button>
+          @if (editingVideoId()) {
+            <button type="button" (click)="resetNewVideoForm()" class="bg-gray-500 text-white px-6 py-2 rounded-full hover:bg-gray-600 transition-colors font-semibold shadow-md">Cancel Edit</button>
+          }
+        </div>
+      </form>
+
+      <h3 class="text-lg font-semibold text-gray-800 mb-4">Existing Videos</h3>
+      <div class="overflow-x-auto rounded-xl shadow-sm">
+        <table class="min-w-full bg-white/50 backdrop-blur-sm border border-gray-200">
+          <thead>
+            <tr class="bg-white/60 text-left text-gray-600 uppercase text-xs font-bold">
+              <th class="py-3 px-6">Title</th>
+              <th class="py-3 px-6">Language</th>
+              <th class="py-3 px-6">Platform</th>
+              <th class="py-3 px-6">Category</th>
+              <th class="py-3 px-6">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-700 text-sm font-medium">
+            @for (video of videos(); track video.id) {
+              <tr class="border-b border-gray-200 hover:bg-white/80 transition-colors">
+                <td class="py-3 px-6 whitespace-nowrap">{{ video.title }}</td>
+                <td class="py-3 px-6">{{ video.language }}</td>
+                <td class="py-3 px-6">{{ video.platform }}</td>
+                <td class="py-3 px-6">{{ video.category }}</td>
+                <td class="py-3 px-6 flex space-x-2">
+                  <button (click)="editVideo(video)" class="text-blue-500 hover:text-blue-700 font-bold">Edit</button>
+                  <button (click)="deleteVideo(video.id)" class="text-red-500 hover:text-red-700 font-bold ml-2">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</div>

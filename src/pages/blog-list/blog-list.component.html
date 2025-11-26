@@ -1,0 +1,64 @@
+
+<div class="container mx-auto px-4 py-8">
+  <div class="text-center mb-12">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 mb-4 drop-shadow-sm">Latest Stories & Insights</h1>
+    <p class="text-gray-700 text-lg max-w-2xl mx-auto glass-panel rounded-xl p-4 font-medium">Explore our collection of articles covering politics, culture, and history across the Horn of Africa.</p>
+  </div>
+
+  <!-- Filter Section -->
+  <section class="mb-10 flex flex-col sm:flex-row justify-center gap-4">
+    <!-- Language Filter -->
+    <div class="glass-panel rounded-full p-2 flex items-center shadow-md">
+      <label for="language-filter" class="sr-only">Filter by Language</label>
+      <div class="relative">
+        <select
+          id="language-filter"
+          (change)="onLanguageChange($event)"
+          class="appearance-none bg-transparent pl-6 pr-12 py-2 text-gray-800 font-bold focus:outline-none cursor-pointer"
+          [ngModel]="selectedLanguage()"
+        >
+          @for (lang of languages; track lang) {
+            <option [value]="lang">{{ lang }}</option>
+          }
+        </select>
+        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-600">
+          <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="glass-panel rounded-full p-2 flex items-center shadow-md">
+      <label for="category-filter" class="sr-only">Filter by Category</label>
+      <div class="relative">
+        <select
+          id="category-filter"
+          (change)="onCategoryChange($event)"
+          class="appearance-none bg-transparent pl-6 pr-12 py-2 text-gray-800 font-bold focus:outline-none cursor-pointer"
+          [ngModel]="selectedCategory()"
+        >
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-600">
+          <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Posts Grid -->
+  @if (filteredPosts().length > 0) {
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (post of filteredPosts(); track post.id) {
+        <app-post-card [post]="post"></app-post-card>
+      }
+    </section>
+  } @else {
+    <div class="text-center py-16 glass-panel rounded-3xl">
+      <p class="text-2xl text-gray-600 font-bold">No posts found.</p>
+      <p class="text-md text-gray-500 mt-2">Try adjusting your language or category filters.</p>
+    </div>
+  }
+</div>

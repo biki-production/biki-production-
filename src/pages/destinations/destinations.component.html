@@ -1,0 +1,50 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="text-center mb-12">
+     <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 drop-shadow-sm">Explore East Africa</h1>
+     <p class="text-gray-700 text-lg font-medium glass-panel inline-block px-6 py-2 rounded-full">Discover the breathtaking landscapes and rich history of the Horn.</p>
+  </div>
+
+  <!-- Search and Filter Section -->
+  <section class="mb-12 max-w-4xl mx-auto glass-panel p-4 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 shadow-lg">
+    <div class="relative flex-grow w-full md:w-auto">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        </span>
+        <input
+        type="text"
+        placeholder="Search destinations..."
+        (input)="onSearchChange($event)"
+        class="glass-input w-full pl-10 pr-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/50 transition-all text-gray-700 placeholder-gray-500"
+        >
+    </div>
+    
+    <div class="w-full md:w-1/3 relative">
+      <select
+        id="region-filter"
+        (change)="onRegionChange($event)"
+        class="glass-input block w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/50 transition-all text-gray-700 appearance-none cursor-pointer"
+      >
+        @for (region of availableRegions(); track region) {
+          <option [value]="region">{{ region }}</option>
+        }
+      </select>
+      <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+          <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations Grid -->
+  @if (filteredDestinations().length > 0) {
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (destination of filteredDestinations(); track destination.id) {
+        <app-destination-card [destination]="destination"></app-destination-card>
+      }
+    </section>
+  } @else {
+    <div class="text-center py-16 glass-panel rounded-3xl">
+      <p class="text-xl text-gray-600 font-bold">No destinations found.</p>
+      <p class="text-md text-gray-500 mt-2">Try adjusting your search or filters.</p>
+    </div>
+  }
+</div>

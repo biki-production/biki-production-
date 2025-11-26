@@ -1,0 +1,167 @@
+
+<header class="sticky top-4 z-50 mx-4 mt-4">
+  <div class="container mx-auto rounded-2xl bg-white/70 backdrop-blur-xl border border-white/40 shadow-lg px-6 py-3 flex justify-between items-center">
+    <!-- Logo/Brand -->
+    <a routerLink="/home" class="flex items-center group shrink-0">
+      <!-- Standard img tag used for simpler local asset handling with fallback -->
+      <img src="assets/logo.png" 
+           alt="Biki Production Logo" 
+           class="h-16 w-auto object-contain group-hover:scale-105 transition-transform"
+           onError="this.src='https://picsum.photos/100/40?random=logo'">
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex space-x-4 lg:space-x-6 items-center flex-grow justify-end">
+      <a routerLink="/home" routerLinkActive="text-red-600 font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-red-600" class="text-gray-600 hover:text-red-600 transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Home</a>
+      <a routerLink="/about" routerLinkActive="text-red-600 font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-red-600" class="text-gray-600 hover:text-red-600 transition-all duration-300 text-sm uppercase tracking-wider font-semibold">About</a>
+      <a routerLink="/services" routerLinkActive="text-red-600 font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-red-600" class="text-gray-600 hover:text-red-600 transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Services</a>
+      <a routerLink="/blog" routerLinkActive="text-red-600 font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-red-600" class="text-gray-600 hover:text-red-600 transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Blog</a>
+      <a routerLink="/videos/tigrigna" routerLinkActive="text-red-600 font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-red-600" class="text-gray-600 hover:text-red-600 transition-all duration-300 text-sm uppercase tracking-wider font-semibold">ትግርኛ Videos</a>
+      <a routerLink="/contact" routerLinkActive="text-red-600 font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-red-600" class="text-gray-600 hover:text-red-600 transition-all duration-300 text-sm uppercase tracking-wider font-semibold">Contact</a>
+      
+      <!-- Search & Filter Bar (Desktop) -->
+      <div class="flex items-center space-x-1">
+        <!-- Video Category Filter -->
+        <select
+          [(ngModel)]="appComponent.videoCategoryFilter"
+          class="bg-white/50 border border-gray-300/50 rounded-full pl-3 pr-6 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-red-500/50 glass-input text-gray-700 cursor-pointer appearance-none"
+        >
+           @for (cat of videoCategories; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+        
+        <!-- Search Input -->
+        <div class="relative group">
+          <input
+            type="text"
+            [(ngModel)]="appComponent.searchQuery"
+            placeholder="Search titles, tags..."
+            aria-label="Search content"
+            class="bg-white/50 border border-gray-300/50 rounded-full pl-4 pr-8 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 w-24 focus:w-48 lg:focus:w-60 transition-all placeholder-gray-500 text-gray-800 glass-input"
+          >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none group-focus-within:text-red-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Desktop Language Switcher -->
+      <div class="relative">
+        <button (click)="toggleLangMenu()" class="flex items-center space-x-1 text-gray-600 hover:text-red-600 font-semibold text-sm transition-colors focus:outline-none px-2 py-1 rounded-md hover:bg-white/30">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+          <span class="hidden lg:inline">{{ currentLanguage() }}</span>
+          <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+        
+        @if (isLangMenuOpen()) {
+          <div class="absolute right-0 mt-2 w-40 bg-white/95 backdrop-blur-xl rounded-xl shadow-xl border border-white/50 overflow-hidden animate-fade-in py-1">
+            @for (lang of languages; track lang) {
+              <button (click)="setLanguage(lang)" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors" [class.text-red-600]="currentLanguage() === lang" [class.font-bold]="currentLanguage() === lang">
+                {{ lang }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Donate Now Button -->
+      <a routerLink="/support" class="bg-white text-red-600 border-2 border-red-600 px-5 py-2 rounded-full hover:bg-red-600 hover:text-white transition-all hidden lg:flex items-center text-sm font-bold shadow-sm hover:shadow-lg transform hover:-translate-y-0.5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 fill-current" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+        </svg>
+        Donate Now
+      </a>
+
+      <a href="http://www.youtube.com/@bikiproduction83" target="_blank" rel="noopener noreferrer"
+         class="bg-red-600 text-white px-5 py-2 rounded-full hover:bg-red-700 hover:shadow-lg hover:-translate-y-0.5 transition-all hidden lg:flex items-center text-sm font-semibold shadow-red-500/30 shadow-md">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-4 w-4 mr-2 fill-current">
+          <path d="M549.655 124.083c-6.281-23.65-24.787-42.207-48.284-48.427C458.781 64 288 64 288 64S117.22 64 74.629 75.656c-23.497 6.22-42.003 24.778-48.284 48.427C0 160.117 0 256 0 256s0 95.883 26.345 131.917c6.281 23.65 24.787 42.207 48.284 48.427C117.22 448 288 448 288 448s170.78 403 213.371-11.656c23.497-6.22 42.003-24.778 48.284-48.427C576 351.883 576 256 576 256s0-95.883-26.345-131.917zm-403.779 171.18c-7.915-4.483-14.734-11.233-19.162-19.162l0-1.854c-4.432-7.933-4.426-17.72-.007-25.642 4.419-7.915 11.233-14.734 19.162-19.162l1.854 0c7.933-4.432 17.72-4.426 25.642 .007 7.915 4.419 14.734 11.233 19.162 19.162l0 1.854c4.432 7.933 4.426 17.72 .007 25.642-4.419 7.915-11.233 14.734-19.162 19.162l-1.854 0c-7.933 4.432-17.72 4.426-25.642-.007zM358.528 295.202c-7.915-4.483-14.734-11.233-19.162-19.162l0-1.854c-4.432-7.933-4.426-17.72-.007-25.642 4.419-7.915 11.233-14.734 19.162-19.162l1.854 0c7.933-4.432 17.72-4.426 25.642 .007 7.915 4.419 14.734 11.233 19.162 19.162l0 1.854c4.432 7.933 4.426 17.72 .007 25.642-4.419 7.915-11.233 14.734-19.162 19.162l-1.854 0c-7.933 4.432-17.72 4.426-25.642-.007zM288 384c-53.019 0-112.551-32.969-144.316-64h288.632C400.551 351.031 341.019 384 288 384z"/>
+        </svg>
+        YouTube Channel
+      </a>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button (click)="toggleMenu()" class="md:hidden focus:outline-none p-2 rounded-lg hover:bg-gray-100/50 transition-colors">
+      <svg class="w-7 h-7 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        @if (isMenuOpen()) {
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+        } @else {
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+        }
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation (glass dropdown) -->
+  @if (isMenuOpen()) {
+    <nav class="md:hidden mx-4 mt-2 rounded-2xl bg-white/90 backdrop-blur-xl border border-white/40 shadow-xl p-4 animate-fade-in-down">
+      <div class="flex flex-col items-center space-y-4">
+        <!-- Mobile Search & Filter -->
+        <div class="w-full px-4 flex flex-col gap-2">
+           <select
+            [(ngModel)]="appComponent.videoCategoryFilter"
+            class="w-full bg-white/50 border border-gray-300/50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50"
+          >
+            @for (cat of videoCategories; track cat) {
+              <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
+          <div class="relative">
+             <input
+              type="text"
+              [(ngModel)]="appComponent.searchQuery"
+              placeholder="Search titles, tags..."
+              class="w-full bg-white/50 border border-gray-300/50 rounded-lg pl-4 pr-10 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50"
+            >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <a (click)="closeMenu()" routerLink="/home" routerLinkActive="text-red-600 font-bold" class="text-gray-700 hover:text-red-600 transition-colors block py-2 w-full text-center border-b border-gray-200/50">Home</a>
+        <a (click)="closeMenu()" routerLink="/about" routerLinkActive="text-red-600 font-bold" class="text-gray-700 hover:text-red-600 transition-colors block py-2 w-full text-center border-b border-gray-200/50">About</a>
+        <a (click)="closeMenu()" routerLink="/services" routerLinkActive="text-red-600 font-bold" class="text-gray-700 hover:text-red-600 transition-colors block py-2 w-full text-center border-b border-gray-200/50">Services</a>
+        <a (click)="closeMenu()" routerLink="/blog" routerLinkActive="text-red-600 font-bold" class="text-gray-700 hover:text-red-600 transition-colors block py-2 w-full text-center border-b border-gray-200/50">Blog</a>
+        <a (click)="closeMenu()" routerLink="/videos/tigrigna" routerLinkActive="text-red-600 font-bold" class="text-gray-700 hover:text-red-600 transition-colors block py-2 w-full text-center border-b border-gray-200/50">ትግርኛ Videos</a>
+        <a (click)="closeMenu()" routerLink="/contact" routerLinkActive="text-red-600 font-bold" class="text-gray-700 hover:text-red-600 transition-colors block py-2 w-full text-center border-b border-gray-200/50">Contact</a>
+        <a (click)="closeMenu()" routerLink="/support" routerLinkActive="text-red-600 font-bold" class="text-red-600 hover:text-red-800 transition-colors block py-2 w-full text-center border-b border-gray-200/50 font-bold flex items-center justify-center bg-red-50 rounded-lg">
+           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 fill-current" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+           Donate Now
+        </a>
+        
+        <!-- Mobile Language Options -->
+        <div class="w-full border-b border-gray-200/50 pb-2">
+          <p class="text-xs text-gray-500 font-bold uppercase text-center mb-2">Language</p>
+          <div class="flex flex-wrap justify-center gap-2">
+            @for (lang of languages; track lang) {
+              <button (click)="setLanguage(lang)" 
+                      class="px-3 py-1 rounded-full text-xs border transition-colors"
+                      [class.bg-red-600]="currentLanguage() === lang"
+                      [class.text-white]="currentLanguage() === lang"
+                      [class.border-red-600]="currentLanguage() === lang"
+                      [class.bg-white]="currentLanguage() !== lang"
+                      [class.text-gray-600]="currentLanguage() !== lang"
+                      [class.border-gray-300]="currentLanguage() !== lang">
+                {{ lang }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <a (click)="closeMenu()" href="http://www.youtube.com/@bikiproduction83" target="_blank" rel="noopener noreferrer"
+           class="bg-red-600 text-white px-6 py-2 rounded-full hover:bg-red-700 transition-colors flex items-center shadow-lg w-full justify-center font-bold">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-4 w-4 mr-2 fill-current">
+            <path d="M549.655 124.083c-6.281-23.65-24.787-42.207-48.284-48.427C458.781 64 288 64 288 64S117.22 64 74.629 75.656c-23.497 6.22-42.003 24.778-48.284 48.427C0 160.117 0 256 0 256s0 95.883 26.345 131.917c6.281 23.65 24.787 42.207 48.284 48.427C117.22 448 288 448 288 448s170.78 403 213.371-11.656c23.497-6.22 42.003-24.778 48.284-48.427C576 351.883 576 256 576 256s0-95.883-26.345-131.917zm-403.779 171.18c-7.915-4.483-14.734-11.233-19.162-19.162l0-1.854c-4.432-7.933-4.426-17.72-.007-25.642 4.419-7.915 11.233-14.734 19.162-19.162l1.854 0c7.933-4.432 17.72-4.426 25.642 .007 7.915 4.419 14.734 11.233 19.162 19.162l0 1.854c4.432 7.933 4.426 17.72 .007 25.642-4.419 7.915-11.233 14.734-19.162 19.162l-1.854 0c-7.933 4.432-17.72 4.426-25.642-.007zM358.528 295.202c-7.915-4.483-14.734-11.233-19.162-19.162l0-1.854c-4.432-7.933-4.426-17.72-.007-25.642 4.419-7.915 11.233-14.734 19.162-19.162l1.854 0c7.933-4.432 17.72-4.426 25.642 .007 7.915 4.419 14.734 11.233 19.162 19.162l0 1.854c4.432 7.933 4.426 17.72 .007 25.642-4.419 7.915-11.233 14.734-19.162 19.162l0 1.854c4.432 7.933 4.426 17.72 .007 25.642-4.419 7.915-11.233 14.734-19.162 19.162l-1.854 0c-7.933 4.432-17.72 4.426-25.642-.007zM288 384c-53.019 0-112.551-32.969-144.316-64h288.632C400.551 351.031 341.019 384 288 384z"/>
+          </svg>
+          Visit YouTube Channel
+        </a>
+      </div>
+    </nav>
+  }
+</header>
+    
